@@ -1,0 +1,338 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" vocab="https://schema.org/" typeof="TechArticle" class="article">
+<head>
+<meta charset="utf-8" />
+<link rel="stylesheet" href="/text-readability/readmode.css" />
+<title>Content Addressing: Reading List</title>
+<meta name="author" content="Charles Iliya Krempeaux" />
+<meta name="category" content="content addressing" />
+<meta name="category" content="content address" />
+<meta name="category" content="cryptographic hash" />
+<meta name="category" content="cryptographic hash function" />
+<meta name="category" content="cryptography" />
+<meta name="category" content="digest" />
+<meta name="category" content="hash" />
+<meta name="category" content="iri" />
+<meta name="category" content="reading list" />
+<meta name="category" content="uri" />
+<meta name="category" content="urn" />
+</head>
+<body>
+<nav class="breadcrumbs" aria-label="Breadcrumb">
+	<ol>
+		<li><a href="/">Home</a></li>
+		<li><a href="../">Content Addressing</a></li>
+		<li><a href="./" aria-current="page">Reading List</a></li>
+	</ol>
+</nav>
+
+<main>
+<article>
+	<header>
+		<hgroup>
+			<h1 property="headline">Content Addressing: Reading List</h1>
+			<p>
+				the documents behind naming a thing by what it is
+			</p>
+		</hgroup>
+		<p>
+			by <a href="https://reiver.link/">Charles Iliya Krempeaux</a>
+		</p>
+	</header>
+	<p>
+		This is a list of <em>readings</em> on <a href="../">content addressing</a>.
+		This is a <strong>reading list</strong> on <a href="../">content addressing</a>.
+	</p>
+	<p>
+        </p>
+		This document is targeted at technical people, who are looking to gain a deep understand of the concepts behind <strong>content addressing</strong>.
+	</p>
+	<p>
+		The order of the items in the following reading list is not relevant.
+	</p>
+	<section>
+		<h1>Magnet URI</h1>
+		<p>
+			The <code>magnet:</code> <abbr title="Uniform Resource Identifier">URI</abbr> scheme came out of peer-to-peer file sharing, and it is the <strong>content address</strong> that most people have actually clicked on.
+		</p>
+		<dl>
+			<dt><cite><a href="http://magnet-uri.sourceforge.net/">Magnet URI Project</a></cite></dt>
+			<dd>
+				<p>
+					This is the <strong>magnet <abbr title="Uniform Resource Identifier">URI</abbr></strong> project's home page.
+					In its own words, <strong>MAGNET</strong> is <q>an open URI-scheme and supporting practices/code for enabling seamless integration between websites and locally-running utilities, such as file-management tools</q>.
+				</p>
+				</p>
+			</dd>
+
+			<dt><cite><a href="http://magnet-uri.sourceforge.net/magnet-draft-overview.txt">MAGNET v0.1 (Draft Tech Overview/Spec)</a></cite></dt>
+			<dd>
+				<p>
+					Created <time datetime="2002-06-12">June 12th, 2002</time>; revised <time datetime="2002-06-17">June 17th, 2002</time>.
+				</p>
+			</dd>
+
+			<dt><cite><a href="https://en.wikipedia.org/wiki/Magnet_URI_scheme">Magnet URI scheme</a></cite></dt>
+			<dd>
+				<p>
+					Wikipedia.
+				</p>
+				<p>
+					The secondary source, and the only place with a reasonably complete parameter table.
+					It is also the only one of these documents that covers what happened to <code>magnet:</code> after 2002 — in particular <code>urn:btih:</code>, and <code>urn:btmh:</code>, which BitTorrent added in 2020 as part of BitTorrent v2.
+				</p>
+				<p>
+					Read it with the usual care.
+				</p>
+			</dd>
+		</dl>
+	</section>
+	<section>
+		<h1>Digest-Based URI And URN Schemes</h1>
+		<dl>
+			<dt><cite><a href="https://tools.ietf.org/html/draft-thiemann-hash-urn-01">A URN Namespace For Identifiers Based on Cryptographic Hashes</a></cite></dt>
+			<dd>
+				<p>
+					by Peter Thiemann, Freiburg University.
+					<code>draft-thiemann-hash-urn-01</code>, 4 September 2003.
+				</p>
+				<p>
+					An Informational Internet-Draft proposing a <abbr title="Uniform Resource Name">URN</abbr> namespace for <q>immutable, typed resources using content-based unique identifiers</q>.
+				</p>
+				<p>
+					The interesting word there is <em>typed</em>.
+					The identifier is computed from the media type <em>and</em> the cryptographic hash.
+					So the same bytes served as two different media types get two different names.
+					That is a deliberate position on a question the other documents here mostly dodge: what, exactly, is being named — the bytes, or the thing the bytes represent?
+				</p>
+				<p>
+					It expired on 4 March 2004.
+					It never became an <abbr title="Request For Comments">RFC</abbr>.
+				</p>
+			</dd>
+
+			<dt><cite><a href="https://tools.ietf.org/search/rfc6920">IETF RFC 6920: Naming Things with Hashes</a></cite></dt>
+			<dd>
+				<p>
+					by Stephen Farrell, Dirk Kutscher, Christian Dannewitz, Börje Ohlman, Ari Keränen, and Phillip Hallam-Baker.
+					April 2013.
+					Standards Track.
+				</p>
+				<p>
+					This is the one that made it all the way through the <abbr title="Internet Engineering Task Force">IETF</abbr>.
+				</p>
+				<p>
+					It defines the <code>ni:</code> <abbr title="Uniform Resource Identifier">URI</abbr> scheme, a mapping from those names onto ordinary <abbr title="Hypertext Transfer Protocol">HTTP</abbr> <abbr title="Uniform Resource Locator">URL</abbr>s, a binary form, and a <q>human-speakable</q> form (<code>nih:</code>) meant to be read aloud or typed in by hand.
+				</p>
+				<p>
+					Its own statement of purpose is worth keeping in mind while reading the rest of this list: <q>to standardise current uses of hash outputs in URLs</q>.
+					By 2013 everyone was already doing this.
+					<abbr title="Request For Comments">RFC</abbr> 6920 was the attempt to write down one way of doing it.
+				</p>
+			</dd>
+
+			<dt><cite><a href="https://arxiv.org/abs/1401.5775">Trusty URIs: Verifiable, Immutable, and Permanent Digital Artifacts for Linked Data</a></cite></dt>
+			<dd>
+				<p>
+					by Tobias Kuhn and Michel Dumontier.
+					arXiv:1401.5775, submitted 16 January 2014; last revised 28 May 2014.
+				</p>
+				<p>
+					A paper rather than a specification.
+				</p>
+				<p>
+					It takes on the question that <code>draft-thiemann-hash-urn-01</code> raised and that almost nothing else here answers.
+					A <strong>trusty URI</strong> can name something at a level above the bytes: <q>Digital artifacts can be identified not only on the byte level but on more abstract levels such as RDF graphs, which means that resources keep their hash values even when presented in a different format.</q>
+				</p>
+				<p>
+					It also extends verification across references.
+					If every link in a document is itself a trusty <abbr title="Uniform Resource Identifier">URI</abbr>, then <q>their entire reference trees</q> become verifiable.
+				</p>
+			</dd>
+
+			<dt><cite><a href="https://github.com/hash-uri/hash-uri">Hash URI Specification</a></cite></dt>
+			<dd>
+				<p>
+					by Ben Trask.
+					Labelled <q>Initial Draft</q>; last updated 31 March 2016.
+				</p>
+				<p>
+					The syntax:
+				</p>
+				<pre><code>hash://sha256/9f86d081884c7d659a2feaa0?type=text/plain#top</code></pre>
+				<p>
+					The algorithm sits where the host would normally go, written as a pseudo-DNS name.
+					Hashes may be truncated to any non-zero length, which the document admits <q>may lead to ambiguity in resolvers</q>.
+				</p>
+				<p>
+					Read the argument about the scheme name.
+					Trask rejects <code>content:</code> because <q>that sounds like the URI <em>contains</em> the content (like <code>data:</code>)</q>, and rejects per-algorithm schemes because an application would then have to register one at a time.
+					His conclusion: <q>the term "hash" has perfect specificity, neither excluding valid identifiers nor including invalid identifiers</q>, and it is <q>a neutral term that doesn't favor any one project</q>.
+				</p>
+				<p>
+					Note also what it refuses to be.
+					It is <q>Complimentary to <code>http:</code> URLs (<em>not</em> a replacement)</q>, and <q>Only content addresses are supported, not "names" or other "unique identifiers"</q>.
+				</p>
+				<p>
+					It is still an initial draft.
+				</p>
+			</dd>
+
+			<dt><cite><a href="https://github.com/bitcoin/bips/blob/master/bip-0122.mediawiki">BIP 122</a></cite></dt>
+			<dd>
+				<p>
+					<q>URI scheme for Blockchain references / exploration</q>, by Marco Pontello.
+					Assigned 29 August 2015.
+					Still marked Draft.
+				</p>
+				<p>
+					The form is:
+				</p>
+				<pre><code>blockchain:[//&lt;chain&gt;]/&lt;tx|block|address&gt;/&lt;hash&gt;</code></pre>
+				<p>
+					The reason this belongs on a content addressing reading list is the <em>authority</em> component.
+					A chain is identified by its <strong>chain ID</strong>, and the chain ID is <q>the block hash of the corresponding genesis block</q>.
+					For a forked chain it is the hash of the first block after the fork.
+				</p>
+				<p>
+					So the authority is not a host name, and not a registry entry.
+					It is a hash.
+					Every part of the <abbr title="Uniform Resource Identifier">URI</abbr> is content addressed.
+				</p>
+			</dd>
+		</dl>
+	</section>
+	<section>
+		<h1>Content Addressing Over HTTP</h1>
+		<dl>
+			<dt><cite><a href="http://lists.w3.org/Archives/Public/www-talk/2001NovDec/0090.html">HTTP Extensions for a Content-Addressable Web</a></cite></dt>
+			<dd>
+				<p>
+					by Justin Chapweske, Onion Networks.
+					Dated 24 October 2001; posted to <code>www-talk@w3.org</code> on 29 November 2001.
+				</p>
+				<p>
+					The oldest item here, and the one that reads least like a specification and most like someone thinking out loud in public.
+					Chapweske ends the post: <q>So without further adue...rip it to shreds.</q>
+				</p>
+				<p>
+					The proposal adds two headers, <code>X-Content-URN</code> and <code>X-URI-RES</code>, and borrows the <abbr title="Uniform Resource Name">URN</abbr> resolution services <code>N2R</code>, <code>N2L</code> and <code>N2Ls</code> to say what should be done with the name.
+					The stated goal is <q>advanced caching techniques</q> and ad hoc content distribution networks built by anyone, as opposed to Akamai.
+				</p>
+				<p>
+					It came out of the peer-to-peer world — Swarmcast and Gnutella — and it is the earliest clear statement of the idea that the later <abbr title="Hypertext Transfer Protocol">HTTP</abbr> digest headers keep rediscovering.
+				</p>
+			</dd>
+
+			<dt><cite><a href="https://developer.mozilla.org/en-US/docs/Web/HTTP/Headers/Want-Digest">HTTP Want-Digest</a></cite></dt>
+			<dd>
+				<p>
+					<abbr title="Mozilla Developer Network">MDN</abbr>.
+				</p>
+				<p>
+					The request header by which a client asks for a digest of what it is about to receive, and states which hash algorithms it would prefer.
+				</p>
+				<p>
+					Read this as history, not as current practice.
+					Two things have happened since.
+					<abbr title="Request For Comments">RFC</abbr> 9530 (<cite>Digest Fields</cite>, February 2024) obsoletes <abbr title="Request For Comments">RFC</abbr> 3230 <q>and the Digest and Want-Digest HTTP fields</q>, replacing them with <code>Content-Digest</code>, <code>Repr-Digest</code>, <code>Want-Content-Digest</code> and <code>Want-Repr-Digest</code>.
+					And <abbr title="Mozilla Developer Network">MDN</abbr> has followed: this <abbr title="Uniform Resource Locator">URL</abbr> now redirects to its <code>Want-Content-Digest</code> page.
+				</p>
+			</dd>
+
+			<dt><cite><a href="https://developer.mozilla.org/en-US/docs/Web/HTTP/Headers/Digest">HTTP Digest</a></cite></dt>
+			<dd>
+				<p>
+					<abbr title="Mozilla Developer Network">MDN</abbr>.
+				</p>
+				<p>
+					The other half of that exchange — the header actually carrying the digest.
+				</p>
+				<p>
+					Same caveat, and the same redirect.
+					This <abbr title="Uniform Resource Locator">URL</abbr> now lands on <abbr title="Mozilla Developer Network">MDN</abbr>'s <code>Content-Digest</code> page.
+				</p>
+				<p>
+					The distinction <abbr title="Request For Comments">RFC</abbr> 9530 draws is worth the detour: <code>Content-Digest</code> covers the bytes on the wire, <code>Repr-Digest</code> covers the representation independent of encoding.
+					That is the same <q>which level am I naming?</q> problem as in the Thiemann draft and the Trusty <abbr title="Uniform Resource Identifier">URI</abbr>s paper, arriving at <abbr title="Hypertext Transfer Protocol">HTTP</abbr> by another road.
+				</p>
+			</dd>
+
+			<dt><cite><a href="https://httpwg.org/http-extensions/cache-digest.html">Cache Digests for HTTP/2</a></cite></dt>
+			<dd>
+				<p>
+					by Kazuho Oku (Fastly) and Yoav Weiss (Akamai).
+					<code>draft-ietf-httpbis-cache-digest</code>.
+				</p>
+				<p>
+					A warning first: that link is dead.
+					It returns a 404 from GitHub Pages.
+					The last version, <code>-05</code>, is dated 2 July 2018 and is in the <abbr title="Internet Engineering Task Force">IETF</abbr> datatracker, where it is marked <q>Expired</q> and a <q>Dead WG Document</q>.
+				</p>
+				<p>
+					What it proposed: <q>a HTTP/2 frame type to allow clients to inform the server of their cache's contents</q>, so that the server could decide what was worth pushing.
+					A compact digest of what you already have, sent up front.
+				</p>
+				<p>
+					It died with <abbr title="Hypertext Transfer Protocol version 2">HTTP/2</abbr> server push.
+				</p>
+				<p>
+					Supporting reading:
+				</p>
+				<dl>
+					<dt><cite><a href="https://jakearchibald.com/2017/h2-push-tougher-than-i-thought/">HTTP/2 push is tougher than I thought</a></cite></dt>
+					<dd>
+						<p>
+							by Jake Archibald.
+							30 May 2017.
+						</p>
+						<p>
+							Read this for why the cache digest was needed at all.
+						</p>
+						<p>
+							Archibald: <q>even with perfect browser support you'll have wasted bandwidth and server I/O before you get the cancel message. Cache digests aim to solve this, by telling the server in-advance what it has cached.</q>
+						</p>
+						<p>
+							And, near the end: <q>Once cache digests land, we'll hopefully get the benefit of inlining, but also the benefit of caching.</q>
+						</p>
+						<p>
+							They did not land.
+							Read the whole piece anyway.
+							It is the clearest account of what a server does and does not know about a client's cache, and that question outlives the specific protocol it was asked about.
+						</p>
+					</dd>
+				</dl>
+			</dd>
+		</dl>
+	</section>
+	<section>
+		<h1>Content in the Address</h1>
+		<dl>
+			<dt><cite><a href="https://tools.ietf.org/html/rfc2397">IETF RFC 2397: The "data" URL scheme</a></cite></dt>
+			<dd>
+				<p>
+					The <strong>data <abbr title="Uniform Resource Identifier">URI</abbr></strong> is interesting because <mark>the content is part of the address</mark>.
+					For example, here is a <strong>data <abbr title="Uniform Resource Identifier">URI</abbr></strong> for a text document with the content "Hello world!":
+				</p>
+				<figure>
+					<pre><code>
+data:text/plain;charset=utf-8,Hello%20world!
+					</code></ore>
+				</figure>
+				<p>
+					While this may not be what someone expects when someone says “<em>content addressing</em>”, to me it does technically fit.
+				</p>
+				<p>
+					Either way, it is something I think people who deep understand of the concepts behind <strong>content addressing</strong> should understand.
+				</p>
+			</dd>
+		</dl>
+	</section>
+	<footer>
+		<include src="../author.html"></include>
+		<include src="../license.html"></include>
+	</footer>
+</article>
+</main>
+</body>
+</html>
